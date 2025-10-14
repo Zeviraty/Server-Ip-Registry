@@ -16,10 +16,26 @@ def add_domain(name:str, ip:str, owner: str):
     con.commit()
     con.close()
 
+def domain_list():
+    con = db()
+    cur = con.cursor()
+    domains = cur.execute("SELECT * FROM domain").fetchall()
+    con.commit()
+    con.close()
+    return domains
+
+def server_list():
+    con = db()
+    cur = con.cursor()
+    domains = cur.execute("SELECT * FROM server").fetchall()
+    con.commit()
+    con.close()
+    return domains
+
 def add_server(name:str, ip:str):
     con = db()
     cur = con.cursor()
-    cur.execute("INSERT INTO server (?,?)",(name,ip))
+    cur.execute("INSERT INTO server (name,ip) VALUES (?,?)",(name,ip))
     con.commit()
     con.close()
 
